@@ -1,0 +1,213 @@
+{
+  "empresa": {
+    "nombre": "TechBot Solutions",
+    "descripcion": "Empresa líder en desarrollo de chatbots con inteligencia artificial para WhatsApp y otras plataformas de mensajería.",
+    "fundacion": "2020",
+    "ubicacion": "Buenos Aires, Argentina",
+    "horario_atencion": "Lunes a Viernes de 9:00 AM a 6:00 PM (GMT-3)",
+    "email": "contacto@techbot.com",
+    "telefono": "+54 11 1234-5678",
+    "sitio_web": "https://techbot.com"
+  },
+
+  "productos": [
+    {
+      "id": "prod_001",
+      "nombre": "ChatBot Básico",
+      "descripcion": "Bot básico para WhatsApp con respuestas automáticas y flujos conversacionales predefinidos.",
+      "precio": "$199 USD/mes",
+      "caracteristicas": [
+        "Hasta 1000 mensajes/mes",
+        "3 flujos conversacionales",
+        "Respuestas automáticas 24/7",
+        "Soporte por email"
+      ],
+      "ideal_para": "Pequeños negocios y emprendedores"
+    },
+    {
+      "id": "prod_002",
+      "nombre": "ChatBot Pro",
+      "descripcion": "Bot avanzado con integración de IA y análisis de sentimientos.",
+      "precio": "$499 USD/mes",
+      "caracteristicas": [
+        "Mensajes ilimitados",
+        "Flujos conversacionales ilimitados",
+        "Integración con Groq AI",
+        "Análisis de sentimientos",
+        "Dashboard analítico",
+        "Soporte prioritario 24/7"
+      ],
+      "ideal_para": "Empresas medianas y grandes"
+    },
+    {
+      "id": "prod_003",
+      "nombre": "ChatBot Enterprise",
+      "descripcion": "Solución empresarial personalizada con infraestructura dedicada.",
+      "precio": "Consultar precio",
+      "caracteristicas": [
+        "Todo lo de ChatBot Pro",
+        "Infraestructura dedicada",
+        "Personalización completa",
+        "Integraciones custom",
+        "SLA garantizado 99.9%",
+        "Account Manager dedicado"
+      ],
+      "ideal_para": "Grandes corporaciones"
+    }
+  ],
+
+  "servicios": [
+    {
+      "nombre": "Desarrollo Personalizado",
+      "descripcion": "Creamos chatbots a medida según tus necesidades específicas.",
+      "tiempo_entrega": "2-4 semanas",
+      "precio_desde": "$2000 USD"
+    },
+    {
+      "nombre": "Consultoría IA",
+      "descripcion": "Asesoramiento experto en implementación de IA conversacional.",
+      "modalidad": "Por hora o proyecto",
+      "precio": "$150 USD/hora"
+    },
+    {
+      "nombre": "Soporte Técnico",
+      "descripcion": "Soporte técnico dedicado para resolver cualquier inconveniente.",
+      "disponibilidad": "24/7 para planes Pro y Enterprise",
+      "incluido_en": ["ChatBot Pro", "ChatBot Enterprise"]
+    }
+  ],
+
+  "faqs": [
+    {
+      "pregunta": "¿Qué es un chatbot?",
+      "respuesta": "Un chatbot es un programa de inteligencia artificial que puede mantener conversaciones con usuarios a través de mensajes de texto. Nuestros chatbots funcionan en WhatsApp y pueden responder automáticamente preguntas, procesar pedidos y brindar soporte al cliente."
+    },
+    {
+      "pregunta": "¿Cómo funciona la integración con WhatsApp?",
+      "respuesta": "Utilizamos la API oficial de WhatsApp Business y la tecnología Baileys para conectar tu número de WhatsApp con nuestro sistema de chatbot. Es seguro, confiable y cumple con todas las políticas de WhatsApp."
+    },
+    {
+      "pregunta": "¿Puedo cancelar mi suscripción en cualquier momento?",
+      "respuesta": "Sí, puedes cancelar tu suscripción en cualquier momento sin penalizaciones. La cancelación será efectiva al final del período de facturación actual."
+    },
+    {
+      "pregunta": "¿Ofrecen período de prueba?",
+      "respuesta": "Sí, ofrecemos un período de prueba gratuito de 14 días para el plan ChatBot Básico y 7 días para el plan ChatBot Pro. No se requiere tarjeta de crédito para comenzar."
+    },
+    {
+      "pregunta": "¿Qué idiomas soportan los chatbots?",
+      "respuesta": "Nuestros chatbots con IA soportan más de 50 idiomas, incluyendo español, inglés, portugués, francés, alemán, italiano y muchos más. La detección de idioma es automática."
+    },
+    {
+      "pregunta": "¿Cómo entreno el chatbot con mi información?",
+      "respuesta": "Puedes proporcionar una base de conocimiento en formato JSON, PDF o texto. Nuestro sistema procesará la información y el chatbot responderá basándose únicamente en esos datos. También ofrecemos servicio de carga de datos personalizado."
+    },
+    {
+      "pregunta": "¿Qué pasa si el chatbot no sabe responder algo?",
+      "respuesta": "El chatbot puede configurarse para transferir la conversación a un agente humano cuando no encuentre una respuesta en la base de conocimiento, o puede enviar un mensaje predefinido indicando que no tiene esa información."
+    },
+    {
+      "pregunta": "¿Es seguro? ¿Protegen mis datos?",
+      "respuesta": "Absolutamente. Cumplimos con GDPR y todas las regulaciones de protección de datos. Tus datos están encriptados en tránsito y en reposo. No compartimos información con terceros."
+    }
+  ],
+
+  "formas_pago": [
+    {
+      "metodo": "Tarjeta de crédito/débito",
+      "procesador": "Stripe",
+      "monedas": ["USD", "EUR", "ARS"]
+    },
+    {
+      "metodo": "Transferencia bancaria",
+      "disponible_para": "Planes anuales y Enterprise",
+      "descuento": "10% de descuento en pagos anuales"
+    },
+    {
+      "metodo": "Mercado Pago",
+      "disponible_en": "Argentina",
+      "cuotas": "Hasta 12 cuotas sin interés"
+    }
+  ],
+
+  "proceso_contratacion": [
+    {
+      "paso": 1,
+      "titulo": "Registro",
+      "descripcion": "Crea tu cuenta en nuestro sitio web con tu email y contraseña."
+    },
+    {
+      "paso": 2,
+      "titulo": "Selecciona tu plan",
+      "descripcion": "Elige el plan que mejor se adapte a tus necesidades. Puedes comenzar con el período de prueba gratuito."
+    },
+    {
+      "paso": 3,
+      "titulo": "Configuración",
+      "descripcion": "Conecta tu número de WhatsApp y configura los flujos conversacionales básicos."
+    },
+    {
+      "paso": 4,
+      "titulo": "Personalización",
+      "descripcion": "Sube tu base de conocimiento, personaliza los mensajes y ajusta el comportamiento del bot."
+    },
+    {
+      "paso": 5,
+      "titulo": "Lanzamiento",
+      "descripcion": "Activa tu chatbot y comienza a recibir mensajes. Nuestro equipo estará disponible para ayudarte."
+    }
+  ],
+
+  "casos_uso": [
+    {
+      "industria": "E-commerce",
+      "aplicacion": "Atención al cliente automatizada, seguimiento de pedidos, recomendaciones de productos",
+      "beneficios": "Reducción del 60% en tiempo de respuesta, aumento del 35% en satisfacción del cliente"
+    },
+    {
+      "industria": "Restaurantes",
+      "aplicacion": "Reservas automáticas, menú digital, pedidos por WhatsApp",
+      "beneficios": "Aumento del 40% en reservas, reducción de llamadas telefónicas"
+    },
+    {
+      "industria": "Salud",
+      "aplicacion": "Agendamiento de citas, recordatorios, información de servicios",
+      "beneficios": "Reducción del 50% en ausencias, mejor organización de agenda"
+    },
+    {
+      "industria": "Educación",
+      "aplicacion": "Consultas de cursos, inscripciones, soporte a estudiantes",
+      "beneficios": "Disponibilidad 24/7, mejor experiencia del estudiante"
+    }
+  ],
+
+  "equipo": [
+    {
+      "nombre": "Dr. Carlos Méndez",
+      "cargo": "CEO & Fundador",
+      "especialidad": "Inteligencia Artificial y Machine Learning"
+    },
+    {
+      "nombre": "Laura Fernández",
+      "cargo": "CTO",
+      "especialidad": "Arquitectura de Software y DevOps"
+    },
+    {
+      "nombre": "Miguel Ángel Torres",
+      "cargo": "Head of AI",
+      "especialidad": "Procesamiento de Lenguaje Natural"
+    }
+  ],
+
+  "integraciones_disponibles": [
+    "WhatsApp Business API",
+    "Telegram",
+    "Facebook Messenger",
+    "Instagram Direct",
+    "Slack",
+    "Google Sheets",
+    "CRM (Salesforce, HubSpot)",
+    "E-commerce (Shopify, WooCommerce)",
+    "Pasarelas de pago (Stripe, Mercado Pago)"
+  ]
+}
