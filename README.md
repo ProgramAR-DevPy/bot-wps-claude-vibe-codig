@@ -322,8 +322,43 @@ docker run -p 3008:3008 -e GROQ_API_KEY=tu_api_key whatsapp-ai-bot
 - Verifica que el archivo esté en `src/data/knowledge-base.json`
 - Revisa los logs al iniciar el bot
 
+## 📊 CRM - Panel de Administración
+
+El bot incluye un **CRM web completo** para gestionar la base de conocimiento sin editar archivos manualmente.
+
+### Acceso al CRM
+
+1. Inicia el bot: `npm run dev`
+2. Abre en tu navegador: `http://localhost:3008/crm`
+3. **Credenciales por defecto:**
+   - Usuario: `admin`
+   - Contraseña: `admin123`
+
+### Funcionalidades
+
+- ✏️ **Editar información** de la empresa
+- 📦 **Gestionar productos y servicios**
+- ❓ **Actualizar FAQs**
+- 💳 **Configurar formas de pago**
+- 👥 **Administrar equipo**
+- 🔗 **Gestionar integraciones**
+- 🔄 **Recargar bot en tiempo real**
+
+### Cambiar Credenciales
+
+En el archivo `.env`:
+```env
+CRM_USERNAME=tu_usuario
+CRM_PASSWORD=tu_contraseña_segura
+```
+
+📖 **Documentación completa:** [CRM_GUIDE.md](CRM_GUIDE.md)
+
+---
+
 ## Documentación Adicional
 
+- [CRM_GUIDE.md](CRM_GUIDE.md) - Guía completa del panel de administración
 - [GROQ_AI_INTEGRATION.md](GROQ_AI_INTEGRATION.md) - Integración completa con Groq AI
 - [KNOWLEDGE_BASE_GUIDE.md](KNOWLEDGE_BASE_GUIDE.md) - Guía de la base de conocimiento
 

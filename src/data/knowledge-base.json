@@ -9,7 +9,6 @@
     "telefono": "+54 11 1234-5678",
     "sitio_web": "https://techbot.com"
   },
-
   "productos": [
     {
       "id": "prod_001",
@@ -55,7 +54,6 @@
       "ideal_para": "Grandes corporaciones"
     }
   ],
-
   "servicios": [
     {
       "nombre": "Desarrollo Personalizado",
@@ -73,10 +71,12 @@
       "nombre": "Soporte Técnico",
       "descripcion": "Soporte técnico dedicado para resolver cualquier inconveniente.",
       "disponibilidad": "24/7 para planes Pro y Enterprise",
-      "incluido_en": ["ChatBot Pro", "ChatBot Enterprise"]
+      "incluido_en": [
+        "ChatBot Pro",
+        "ChatBot Enterprise"
+      ]
     }
   ],
-
   "faqs": [
     {
       "pregunta": "¿Qué es un chatbot?",
@@ -111,12 +111,14 @@
       "respuesta": "Absolutamente. Cumplimos con GDPR y todas las regulaciones de protección de datos. Tus datos están encriptados en tránsito y en reposo. No compartimos información con terceros."
     }
   ],
-
   "formas_pago": [
     {
-      "metodo": "Tarjeta de crédito/débito",
-      "procesador": "Stripe",
-      "monedas": ["USD", "EUR", "ARS"]
+      "metodo": "Todo Gratis",
+      "procesador": "Gratis",
+      "monedas": [
+        "Gratis"
+      ],
+      "descuento": "Gratis"
     },
     {
       "metodo": "Transferencia bancaria",
@@ -129,7 +131,6 @@
       "cuotas": "Hasta 12 cuotas sin interés"
     }
   ],
-
   "proceso_contratacion": [
     {
       "paso": 1,
@@ -157,7 +158,6 @@
       "descripcion": "Activa tu chatbot y comienza a recibir mensajes. Nuestro equipo estará disponible para ayudarte."
     }
   ],
-
   "casos_uso": [
     {
       "industria": "E-commerce",
@@ -180,7 +180,6 @@
       "beneficios": "Disponibilidad 24/7, mejor experiencia del estudiante"
     }
   ],
-
   "equipo": [
     {
       "nombre": "Dr. Carlos Méndez",
@@ -198,7 +197,6 @@
       "especialidad": "Procesamiento de Lenguaje Natural"
     }
   ],
-
   "integraciones_disponibles": [
     "WhatsApp Business API",
     "Telegram",

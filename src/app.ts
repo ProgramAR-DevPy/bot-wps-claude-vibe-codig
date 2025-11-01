@@ -4,6 +4,8 @@ import { createBot, createProvider, createFlow, addKeyword, utils, EVENTS } from
 import { MemoryDB as Database } from '@builderbot/bot'
 import { BaileysProvider as Provider } from '@builderbot/provider-baileys'
 import { groqService } from './services/groq.service'
+import { storageService } from './services/storage.service'
+import { readFileSync } from 'fs'
 
 const PORT = process.env.PORT ?? 3008
 
@@ -239,11 +241,151 @@ const main = async () => {
         })
     )
 
+    // ===== ENDPOINTS DEL CRM =====
+
+    // Servir archivos estáticos del CRM
+    adapterProvider.server.get('/crm', (_req, res) => {
+        res.writeHead(301, { Location: '/crm/' })
+        return res.end()
+    })
+
+    adapterProvider.server.get('/crm/', (_req, res) => {
+        try {
+            const html = readFileSync(join(process.cwd(), 'public', 'login.html'), 'utf-8')
+            res.writeHead(200, { 'Content-Type': 'text/html' })
+            return res.end(html)
+        } catch (error) {
+            res.writeHead(500, { 'Content-Type': 'text/plain' })
+            return res.end('Error loading CRM')
+        }
+    })
+
+    adapterProvider.server.get('/crm/login.html', (_req, res) => {
+        try {
+            const html = readFileSync(join(process.cwd(), 'public', 'login.html'), 'utf-8')
+            res.writeHead(200, { 'Content-Type': 'text/html' })
+            return res.end(html)
+        } catch (error) {
+            res.writeHead(500, { 'Content-Type': 'text/plain' })
+            return res.end('Error loading login page')
+        }
+    })
+
+    adapterProvider.server.get('/crm/crm.html', (_req, res) => {
+        try {
+            const html = readFileSync(join(process.cwd(), 'public', 'crm.html'), 'utf-8')
+            res.writeHead(200, { 'Content-Type': 'text/html' })
+            return res.end(html)
+        } catch (error) {
+            res.writeHead(500, { 'Content-Type': 'text/plain' })
+            return res.end('Error loading CRM page')
+        }
+    })
+
+    adapterProvider.server.get('/crm/crm-styles.css', (_req, res) => {
+        try {
+            const css = readFileSync(join(process.cwd(), 'public', 'crm-styles.css'), 'utf-8')
+            res.writeHead(200, { 'Content-Type': 'text/css' })
+            return res.end(css)
+        } catch (error) {
+            res.writeHead(500, { 'Content-Type': 'text/plain' })
+            return res.end('Error loading CSS')
+        }
+    })
+
+    adapterProvider.server.get('/crm/crm-script.js', (_req, res) => {
+        try {
+            const js = readFileSync(join(process.cwd(), 'public', 'crm-script.js'), 'utf-8')
+            res.writeHead(200, { 'Content-Type': 'application/javascript' })
+            return res.end(js)
+        } catch (error) {
+            res.writeHead(500, { 'Content-Type': 'text/plain' })
+            return res.end('Error loading JavaScript')
+        }
+    })
+
+    // Login del CRM
+    adapterProvider.server.post(
+        '/v1/crm/login',
+        handleCtx(async (_bot, req, res) => {
+            const { username, password } = req.body
+
+            const crmUsername = process.env.CRM_USERNAME || 'admin'
+            const crmPassword = process.env.CRM_PASSWORD || 'admin123'
+
+            if (username === crmUsername && password === crmPassword) {
+                res.writeHead(200, { 'Content-Type': 'application/json' })
+                return res.end(JSON.stringify({ 
+                    status: 'ok', 
+                    token: 'crm-token-' + Date.now() 
+                }))
+            } else {
+                res.writeHead(401, { 'Content-Type': 'application/json' })
+                return res.end(JSON.stringify({ 
+                    status: 'error', 
+                    message: 'Invalid credentials' 
+                }))
+            }
+        })
+    )
+
+    // Obtener base de conocimiento para el CRM
+    adapterProvider.server.get(
+        '/v1/crm/knowledge-base',
+        handleCtx(async (_bot, _req, res) => {
+            const knowledgeBase = groqService.getKnowledgeBase()
+
+            res.writeHead(200, { 'Content-Type': 'application/json' })
+            return res.end(JSON.stringify({ status: 'ok', data: knowledgeBase }))
+        })
+    )
+
+    // Actualizar base de conocimiento desde el CRM
+    adapterProvider.server.put(
+        '/v1/crm/knowledge-base',
+        handleCtx(async (_bot, req, res) => {
+            try {
+                const newKnowledgeBase = req.body
+
+                // Validar datos
+                if (!storageService.validateKnowledgeBase(newKnowledgeBase)) {
+                    res.writeHead(400, { 'Content-Type': 'application/json' })
+                    return res.end(JSON.stringify({ 
+                        status: 'error', 
+                        message: 'Invalid knowledge base structure' 
+                    }))
+                }
+
+                // Guardar en archivo
+                storageService.saveKnowledgeBase(newKnowledgeBase)
+
+                // Recargar en el servicio de Groq
+                groqService.reloadKnowledgeBase()
+
+                res.writeHead(200, { 'Content-Type': 'application/json' })
+                return res.end(JSON.stringify({ 
+                    status: 'ok', 
+                    message: 'Knowledge base updated successfully' 
+                }))
+            } catch (error: any) {
+                console.error('Error updating knowledge base:', error)
+                res.writeHead(500, { 'Content-Type': 'application/json' })
+                return res.end(JSON.stringify({ 
+                    status: 'error', 
+                    message: error.message 
+                }))
+            }
+        })
+    )
+
     httpServer(+PORT)
 
     console.log(`🤖 Bot de WhatsApp iniciado correctamente`)
     console.log(`🌐 Servidor HTTP en puerto ${PORT}`)
     console.log(`🧠 Groq AI integrado y listo`)
+    console.log(`📊 CRM disponible en: http://localhost:${PORT}/crm`)
+    console.log(`👤 Usuario: ${process.env.CRM_USERNAME || 'admin'}`)
+    console.log(`🔑 Contraseña: ${process.env.CRM_PASSWORD || 'admin123'}`)
 }
 
 main()

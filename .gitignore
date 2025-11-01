@@ -4,31 +4,53 @@ dist/*
 # Dependencias
 node_modules
 
-# Variables de entorno (IMPORTANTE: nunca subir API keys)
+# Variables de entorno (IMPORTANTE: nunca subir API keys ni credenciales)
 .env
+.env.local
+.env.production
 
 # Sesiones de WhatsApp
 *_sessions
 *tokens
 .wwebjs*
 baileys_store*
+bot_sessions/*
+!bot_sessions/.gitkeep
 
 # Logs
 *.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # QR codes
 *qr.png
+*.qr
 
 # Sistema operativo
 .DS_Store
 Thumbs.db
+*.swp
+*~
 
 # IDE
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea
+*.sublime-project
+*.sublime-workspace
 
 # Archivos temporales
 *.tmp
 *.temp
+.cache
+
+# Backups de la base de conocimiento
+backups/
+*.backup.json
+
+# Coverage y tests
+coverage/
+.nyc_output/
+*.lcov
